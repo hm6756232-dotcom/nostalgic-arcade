@@ -92,15 +92,25 @@ class PlayScene extends Phaser.Scene{
  finish(){if(this.levelFinished)return;this.levelFinished=true;score+=1000;best=Math.max(best,score);localStorage.setItem('pixel-odyssey-best',best);hud();this.physics.pause();sound(760,.25);this.time.delayedCall(450,()=>{showModal('clear')})}
  update(time,delta){
   if(!this.player?.active||this.levelFinished)return;const p=this.player,k=this.keys;const pad=this.input.gamepad&&this.input.gamepad.getPad(0);const left=k.LEFT.isDown||k.A.isDown||(pad&&pad.left);const right=k.RIGHT.isDown||k.D.isDown||(pad&&pad.right);const jumpDown=k.SPACE.isDown||k.UP.isDown||k.W.isDown||(pad&&pad.A);
-  if(left){p.setAccelerationX(-1250);p.setFlipX(true)}else if(right){p.setAccelerationX(1250);p.setFlipX(false)}else p.setAccelerationX(0);
-  p.setMaxVelocity(280,780);if(jumpDown&&!this.jumpWasDown&&p.body.blocked.down){p.setVelocityY(-590);sound(520,.09);this.jumps++}if(!jumpDown&&p.body.velocity.y< -170)p.setVelocityY(p.body.velocity.y+25);this.jumpWasDown=jumpDown;
+  if(left){p.setAccelerationX(-1450);p.setFlipX(true)}else if(right){p.setAccelerationX(1450);p.setFlipX(false)}else p.setAccelerationX(0);
+  p.setMaxVelocity(320,900);
+  // A small input buffer and coyote window make platform jumps feel responsive.
+  if(p.body.blocked.down||p.body.touching.down)this.lastGrounded=time;
+  if(jumpDown&&!this.jumpWasDown)this.jumpBufferUntil=time+150;
+  if(this.jumpBufferUntil>time&&time-(this.lastGrounded||0)<135){
+    p.setVelocityY(-760);this.jumpBufferUntil=0;this.jumpHoldUntil=time+180;this.lastGrounded=-9999;this.jumps++;sound(520,.085);
+  }
+  // Holding jump gives a higher arc; releasing early gives a shorter, controllable hop.
+  if(jumpDown&&p.body.velocity.y<0&&time<(this.jumpHoldUntil||0))p.body.setGravityY(-500);
+  else {p.body.setGravityY(0);if(!jumpDown&&this.jumpWasDown&&p.body.velocity.y< -180)p.setVelocityY(p.body.velocity.y*.58)}
+  this.jumpWasDown=jumpDown;
   if(Math.abs(p.body.velocity.x)>35&&p.body.blocked.down){if(!this.walkFx||this.time.now>this.walkFx){this.walkFx=this.time.now+160;p.setScale(1.02,.98);this.time.delayedCall(80,()=>{if(p.active)p.setScale(1,1)})}}
   this.enemies.children.iterate(e=>{if(!e||!e.active)return;if(e.x<e.getData('left'))e.setVelocityX(72);if(e.x>e.getData('right'))e.setVelocityX(-72)});
   if(p.y>650){this.damage();p.setPosition(Math.max(100,p.x-120),300)}
   if(p.x>this.stage.length-170)this.finish();
  }
 }
-const config={type:Phaser.AUTO,parent:'game',width:1280,height:720,backgroundColor:'#182b4a',render:{antialias:false,pixelArt:false,roundPixels:true},scale:{mode:Phaser.Scale.RESIZE,autoCenter:Phaser.Scale.CENTER_BOTH},physics:{default:'arcade',arcade:{gravity:{y:1450},debug:false}},input:{gamepad:true},scene:[PlayScene]};
+const config={type:Phaser.AUTO,parent:'game',width:1280,height:720,backgroundColor:'#182b4a',render:{antialias:false,pixelArt:false,roundPixels:true},scale:{mode:Phaser.Scale.RESIZE,autoCenter:Phaser.Scale.CENTER_BOTH},physics:{default:'arcade',arcade:{gravity:{y:1350},debug:false}},input:{gamepad:true},scene:[PlayScene]};
 game=new Phaser.Game(config);
 function begin(){if(!started){started=true;levelIndex=0;score=0;coins=0;lives=3;game.scene.start('play');hideModal();hud()}else if(paused){paused=false;game.scene.resume('play');hideModal();$('pause').textContent='Ⅱ'}else if(hasWon){hasWon=false;levelIndex=0;score=0;coins=0;lives=3;game.scene.start('play');hideModal();hud()}else if(lives<=0){lives=3;score=0;coins=0;game.scene.start('play');hideModal();hud()}else if(sceneRef?.levelFinished){if(levelIndex<stages.length-1){levelIndex++;game.scene.start('play');hideModal();hud()}else{hasWon=true;started=false;ui.eyebrow.textContent='YOU ARE A LEGEND';ui.headline.innerHTML='ODYSSEY<br><span>COMPLETE</span>';ui.pill.textContent='ALL WORLDS CLEARED';ui.message.textContent='You conquered every world. A new journey awaits whenever you are ready.';ui.action.textContent='PLAY AGAIN';ui.sub.textContent='FINAL SCORE: '+String(score).padStart(6,'0');hideModal();setTimeout(()=>ui.modal.classList.remove('off'),30)}}}
 ui.action.addEventListener('click',()=>{if(ui.action.textContent==='RESUME'){paused=false;game.scene.resume('play');hideModal();$('pause').textContent='Ⅱ'}else begin()});
