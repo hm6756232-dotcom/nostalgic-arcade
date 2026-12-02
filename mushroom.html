@@ -51,8 +51,8 @@ class PlayScene extends Phaser.Scene{
   this.lastGrounded=0;this.jumps=0;this.levelFinished=false;this.refreshEnemies();hud();
  }
  makeTextures(){
-  let g=this.make.graphics({x:0,y:0,add:false});
   if(!this.textures.exists('hero')){
+  let g=this.make.graphics({x:0,y:0,add:false});
   // Hero, layered pixel-art adventurer
   g.fillStyle(0x5b352d);g.fillRect(7,2,20,8);g.fillStyle(0xe74f50);g.fillRect(4,7,26,8);g.fillStyle(0xf1b47e);g.fillRect(6,14,22,18);g.fillStyle(0x603a2d);g.fillRect(4,12,24,5);g.fillStyle(0x292b40);g.fillRect(22,20,3,4);g.fillRect(13,20,3,4);g.fillStyle(0x2868b5);g.fillRect(5,31,24,14);g.fillStyle(0xf0b77e);g.fillRect(1,32,7,9);g.fillRect(27,32,7,9);g.fillStyle(0x49332f);g.fillRect(5,44,10,7);g.fillRect(20,44,10,7);g.fillStyle(0xf4d9a1);g.fillRect(3,49,13,4);g.fillRect(19,49,14,4);g.generateTexture('hero',36,55);g.destroy();
   g=this.make.graphics({x:0,y:0,add:false});g.fillStyle(0x9b493c);g.fillEllipse(20,25,37,29);g.fillStyle(0xd66f50);g.fillEllipse(20,18,37,23);g.fillStyle(0xffffff);g.fillCircle(12,19,5);g.fillCircle(27,19,5);g.fillStyle(0x24283a);g.fillCircle(13,20,2);g.fillCircle(28,20,2);g.fillStyle(0x54352e);g.fillRect(7,34,10,5);g.fillRect(23,34,10,5);g.generateTexture('muncher',40,42);g.destroy();
@@ -60,9 +60,10 @@ class PlayScene extends Phaser.Scene{
   const earthKey='earth'+levelIndex;
   if(this.textures.exists(earthKey))this.textures.remove(earthKey);
   const tile=this.make.graphics({x:0,y:0,add:false});tile.fillStyle(this.theme.ground);tile.fillRect(0,0,64,64);tile.fillStyle(this.theme.top);tile.fillRect(0,0,64,12);tile.fillStyle(0xffffff,0.12);tile.fillRect(0,0,64,3);tile.fillStyle(0x000000,0.13);for(let y=20;y<64;y+=22){tile.fillRect(0,y,64,3);for(let x=(y%2?7:27);x<64;x+=35)tile.fillRect(x,y-15,3,18)}tile.fillStyle(0xffffff,0.08);tile.fillRect(8,26,14,3);tile.fillRect(39,48,18,3);tile.generateTexture(earthKey,64,64);tile.destroy();
+  if(!this.textures.exists('brick')){
   const brick=this.make.graphics({x:0,y:0,add:false});brick.fillStyle(0xb65f42);brick.fillRoundedRect(1,1,62,62,5);brick.fillStyle(0xe28b57);brick.fillRoundedRect(5,5,54,52,4);brick.fillStyle(0x8e4639);brick.fillRect(0,29,64,5);brick.fillRect(29,0,5,31);brick.fillRect(12,34,5,30);brick.fillStyle(0xffc184);brick.fillRect(8,8,18,4);brick.generateTexture('brick',64,64);brick.destroy();
   const q=this.make.graphics({x:0,y:0,add:false});q.fillStyle(0xc87b27);q.fillRoundedRect(0,0,64,64,7);q.fillStyle(0xffce58);q.fillRoundedRect(5,5,54,54,5);q.fillStyle(0xffedac);q.fillRect(10,9,44,4);q.fillStyle(0x9b542b);q.fillRoundedRect(24,12,16,30,7);q.fillRoundedRect(23,46,18,7,3);q.generateTexture('question',64,64);q.destroy();
-  const pipe=this.make.graphics({x:0,y:0,add:false});pipe.fillStyle(0x08713e);pipe.fillRoundedRect(0,10,64,54,5);pipe.fillStyle(0x25bd65);pipe.fillRect(9,17,14,47);pipe.fillStyle(0x35d879);pipe.fillRoundedRect(-5,0,74,19,5);pipe.fillStyle(0x08713e);pipe.fillRect(-5,0,74,4);pipe.generateTexture('pipe',64,64);pipe.destroy();
+  const pipe=this.make.graphics({x:0,y:0,add:false});pipe.fillStyle(0x08713e);pipe.fillRoundedRect(0,10,64,54,5);pipe.fillStyle(0x25bd65);pipe.fillRect(9,17,14,47);pipe.fillStyle(0x35d879);pipe.fillRoundedRect(-5,0,74,19,5);pipe.fillStyle(0x08713e);pipe.fillRect(-5,0,74,4);pipe.generateTexture('pipe',64,64);pipe.destroy();}
  }
  drawBackdrop(){
   const bg=this.add.graphics().setScrollFactor(0).setDepth(-20);bg.fillGradientStyle(this.theme.sky,this.theme.sky,Phaser.Display.Color.IntegerToColor(this.theme.sky).darken(20).color,Phaser.Display.Color.IntegerToColor(this.theme.sky).darken(20).color,1);bg.fillRect(0,0,1600,900);
