@@ -53,37 +53,24 @@ class PlayScene extends Phaser.Scene{
  }
  makeTextures(){
   if(!this.textures.exists('hero-idle')){
-   const drawHero=(key,pose)=>{const z=this.make.graphics({x:0,y:0,add:false});const r=(c,x,y,w,h,rad=5)=>{z.fillStyle(c);z.fillRoundedRect(x,y,w,h,rad)};const e=(c,x,y,w,h)=>{z.fillStyle(c);z.fillEllipse(x,y,w,h)};const line=(c,x1,y1,x2,y2,w=2)=>{z.lineStyle(w,c,1);z.lineBetween(x1,y1,x2,y2)};
-    // Soft-shaded, rounded adventurer sprite: readable silhouette at normal gameplay scale.
-    e(0x26344a,28,68,31,5);
-    r(0x56372f,pose.lx,53,13,12,4);r(0x56372f,pose.rx,53,13,12,4);
-    r(0x293d68,pose.lx-2,49,15,12,5);r(0x293d68,pose.rx-1,49,15,12,5);
-    r(0x26334c,pose.lx-4,58,20,10,5);r(0x26334c,pose.rx-3,58,20,10,5);
-    r(0x3d8bd0,15,32,26,25,7);r(0x2466a9,18,35,20,19,5);
-    r(0xf0c66f,20,36,5,5,2);r(0xf0c66f,32,36,5,5,2);
-    r(0x1d548d,18,29,8,13,4);r(0x1d548d,31,29,8,13,4);
-    r(0xd98959,10,31,8,17,4);r(0xd98959,39,31,8,17,4);
-    r(0xf5d0a0,8,43,11,10,5);r(0xf5d0a0,38,43,11,10,5);
-    // Face, ears, hair and expressive eyes
-    e(0x9b563b,28,23,34,32);e(0xf2bd8c,28,23,30,29);
-    e(0xd99068,13,26,6,9);e(0xd99068,43,26,6,9);
-    r(0x70412f,12,10,32,12,6);r(0x70412f,10,17,7,17,4);
-    r(0xff6657,10,5,37,11,6);r(0xd94349,15,1,29,12,7);r(0xff8a70,19,3,18,4,3);
-    r(0xffd77b,25,7,8,5,2);e(0xfff1c5,29,9,3,3);
-    e(0x392c32,22,23,4,6);e(0x392c32,34,23,4,6);e(0xffffff,23,22,2,2);e(0xffffff,35,22,2,2);
-    e(0xd98763,28,29,5,4);r(0x744337,21,32,7,3,2);r(0x744337,29,32,7,3,2);
-    line(0xb86c50,20,38,36,38,2);
-    // Small highlights make the clothing and cap feel finished, not blocky.
-    line(0x75b9ed,20,40,20,51,2);line(0x75b9ed,36,40,36,51,2);
-    r(0xffffff,pose.ax,38,8,10,4);r(0xf0c69a,pose.ax,34,8,7,4);
-    r(0xffffff,pose.bx,38,8,10,4);r(0xf0c69a,pose.bx,34,8,7,4);
-    z.generateTexture(key,56,72);z.destroy();
+   const drawHero=(key,pose)=>{const z=this.make.graphics({x:0,y:0,add:false});const rr=(c,x,y,w,h,rad=5)=>{z.fillStyle(c);z.fillRoundedRect(x,y,w,h,rad)};const el=(c,x,y,w,h)=>{z.fillStyle(c);z.fillEllipse(x,y,w,h)};const ln=(c,x1,y1,x2,y2,w=2)=>{z.lineStyle(w,c,1);z.lineBetween(x1,y1,x2,y2)};
+    // Side-facing hero: one visible eye, projecting nose, layered cap and clean silhouette.
+    el(0x17253b,29,69,34,6);rr(0x57352f,pose.lx,54,13,10,4);rr(0x57352f,pose.rx,54,13,10,4);
+    rr(0x302d43,pose.lx-4,61,19,8,4);rr(0x302d43,pose.rx-2,61,19,8,4);rr(0xf1d6a9,pose.lx+5,62,11,5,2);rr(0xf1d6a9,pose.rx+7,62,10,5,2);
+    rr(0x174c83,17,34,28,25,7);rr(0x3288c9,19,34,23,21,5);rr(0x174c83,18,31,9,15,3);rr(0x174c83,33,31,9,15,3);
+    rr(0xf6c86f,23,36,4,4,2);rr(0xf6c86f,35,36,4,4,2);ln(0x77bce8,22,44,22,54,2);
+    rr(0x9b543c,10,35,10,15,4);rr(0xe9aa78,8,46,12,10,5);rr(0xb96849,40,35,9,14,4);rr(0xf7d8b5,41,46,12,10,5);el(0xffffff,47,51,7,6);
+    rr(0xc77d58,26,29,12,9,3);el(0x9a563e,42,23,9,12);el(0xf0bd91,34,22,25,29);el(0xd98d69,25,25,8,10);
+    rr(0x59372f,25,10,20,20,7);rr(0x4b302b,25,18,9,19,4);el(0xf2c49b,40,27,17,16);el(0xe8a77f,51,27,9,7);
+    el(0x332b32,46,20,4,6);el(0xffffff,47,20,1.8,2);ln(0x754334,43,35,51,34,2);el(0x9d5148,49,37,5,3);
+    el(0x9d3e3b,39,12,30,18);rr(0xc94343,25,8,31,13,7);rr(0xef6557,30,5,23,10,6);el(0xf47b68,42,7,16,5);
+    rr(0xb5353d,27,16,30,5,3);rr(0xffd77b,37,8,8,6,3);el(0xfff0bd,40,10,2,2);
+    rr(0xffffff,pose.ax,39,7,9,4);rr(0xf0c69a,pose.ax,35,7,7,4);rr(0xffffff,pose.bx,40,7,9,4);rr(0xf0c69a,pose.bx,36,7,7,4);
+    z.generateTexture(key,64,76);z.destroy();
    };
-   drawHero('hero-idle',{lx:17,rx:29,ax:7,bx:41});
-   drawHero('hero-run-1',{lx:12,rx:32,ax:5,bx:43});
-   drawHero('hero-run-2',{lx:18,rx:27,ax:10,bx:38});
-   drawHero('hero-run-3',{lx:30,rx:12,ax:43,bx:5});
-   drawHero('hero-jump',{lx:14,rx:31,ax:5,bx:43});
+   drawHero('hero-idle',{lx:18,rx:31,ax:8,bx:44});drawHero('hero-run-1',{lx:12,rx:35,ax:5,bx:46});
+   drawHero('hero-run-2',{lx:21,rx:27,ax:11,bx:40});drawHero('hero-run-3',{lx:34,rx:12,ax:45,bx:5});
+   drawHero('hero-jump',{lx:15,rx:34,ax:6,bx:45});
   }
   if(!this.textures.exists('hero')){
   let g=this.make.graphics({x:0,y:0,add:false});
